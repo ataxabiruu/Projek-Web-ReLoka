@@ -12,6 +12,12 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata = {
   title: "ReLoka | Preloved Fashion",
   description: "Marketplace fashion preloved yang mudah dan terpercaya.",
+
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }) {
