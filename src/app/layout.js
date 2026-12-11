@@ -1,4 +1,5 @@
-// Bagian Sindi Seftiani
+/* Bagian Sindi Seftiani */
+
 import "./globals.css";
 import { Plus_Jakarta_Sans } from "next/font/google";
 
