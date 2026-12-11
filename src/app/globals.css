@@ -110,26 +110,58 @@
   --input: oklch(1 0 0 / 15%);
   --ring: #A3485B;
 }
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground font-sans;
-  }
+
   html {
     @apply font-sans;
+    -webkit-text-size-adjust: 100%;
   }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    max-width: 100%;
+    overflow-x: clip; /* cegah scroll samping, sticky tetap jalan */
+  }
+
   a {
     text-decoration: none;
     color: inherit;
   }
+
   button {
     cursor: pointer;
   }
 
-    img, video {
+  /* Media tidak pernah melebihi lebar layar */
+  img,
+  video,
+  svg,
+  canvas {
     max-width: 100%;
+    height: auto;
+  }
+
+  /* Tabel menyesuaikan lebar kontainer */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  /* Teks panjang (URL, nama produk) tidak mendorong layout */
+  p,
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
+  }
+
+  /* Aksesibilitas: outline jelas saat navigasi keyboard */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
