@@ -2,7 +2,6 @@
 
 import "./globals.css";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import Navigasi from "@/components/Navigasi";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -23,10 +22,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="id" className={jakarta.variable}>
-      <body className="font-sans">
-        <Navigasi />
-        <main className="pb-20 md:pb-0">{children}</main>
-      </body>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }
