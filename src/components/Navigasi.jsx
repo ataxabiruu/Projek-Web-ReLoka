@@ -1,92 +1,57 @@
 "use client";
 // Bagian Sindi Seftiani
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Search, Plus, Home, Store, Info } from "lucide-react";
+import { Search, Plus } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
 
 const menu = [
-  { href: "/", nama: "Beranda", icon: Home },
-  { href: "/katalog", nama: "Katalog", icon: Store },
-  { href: "/jual", nama: "Jual", icon: Plus },
-  { href: "/tentang", nama: "Tentang", icon: Info },
+  { href: "/", nama: "Beranda" },
+  { href: "/katalog", nama: "Katalog" },
+  { href: "/tentang", nama: "Tentang Kami" },
 ];
 
 export default function Navigasi() {
-  const pathname = usePathname();
-
-  const aktif = (href) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
-
   return (
-    <>
-      {/* Header atas */}
-      <header className="sticky top-0 z-50 border-b bg-white/90 backdrop-blur">
-        <nav className="mx-auto flex h-14 w-[92%] max-w-6xl items-center justify-between gap-4 md:h-[72px]">
-          <Link href="/" className="text-2xl font-extrabold text-primary">
-            Re<span className="text-foreground">Loka.</span>
-          </Link>
+    <header className="sticky top-0 z-50 border-b bg-white/90 backdrop-blur">
+      <nav className="mx-auto flex w-[92%] max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 md:h-[72px] md:flex-nowrap md:py-0">
+        {/* Logo */}
+        <Link
+          href="/"
+          className="order-1 text-2xl font-extrabold text-primary md:order-none"
+        >
+          Re<span className="text-foreground">Loka.</span>
+        </Link>
 
-          {/* Menu desktop */}
-          <div className="hidden items-center gap-8 text-sm font-semibold md:flex">
-            {menu
-              .filter((m) => m.href !== "/jual")
-              .map((m) => (
-                <Link
-                  key={m.href}
-                  href={m.href}
-                  className={cn(
-                    "transition hover:text-primary",
-                    aktif(m.href) ? "text-primary" : "text-muted-foreground"
-                  )}
-                >
-                  {m.nama === "Tentang" ? "Tentang Kami" : m.nama}
-                </Link>
-              ))}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="relative hidden lg:block">
-              <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input placeholder="Cari barang..." className="w-56 pl-9" />
-            </div>
-
-            {/* Tombol Jual hanya di desktop, di HP sudah ada di tab bar */}
+        {/* Menu: satu baris penuh di HP, di tengah di desktop */}
+        <div className="order-3 grid w-full grid-cols-3 text-center text-xs font-semibold text-muted-foreground min-[360px]:text-sm md:order-none md:flex md:w-auto md:items-center md:gap-8">
+          {menu.map((m) => (
             <Link
-              href="/jual"
-              className={cn(buttonVariants({ size: "lg" }), "hidden md:inline-flex")}
+              key={m.href}
+              href={m.href}
+              className="py-2 transition hover:text-primary md:py-0"
             >
-              <Plus className="size-4" />
-              Jual Barang
+              {m.nama}
             </Link>
-          </div>
-        </nav>
-      </header>
-
-      {/* Bottom tab bar: hanya di HP */}
-      <nav
-        className="fixed inset-x-0 bottom-0 z-50 border-t bg-white md:hidden"
-        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-      >
-        <ul className="grid grid-cols-4">
-          {menu.map(({ href, nama, icon: Icon }) => (
-            <li key={href}>
-              <Link
-                href={href}
-                className={cn(
-                  "flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold",
-                  aktif(href) ? "text-primary" : "text-muted-foreground"
-                )}
-              >
-                <Icon className="size-5" />
-                {nama}
-              </Link>
-            </li>
           ))}
-        </ul>
+        </div>
+
+        <div className="contents lg:flex lg:items-center lg:gap-3">
+          {/* Pencarian: baris sendiri di HP, di samping tombol di desktop besar */}
+          <div className="relative order-4 w-full md:hidden lg:order-none lg:block lg:w-56">
+            <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input placeholder="Cari barang..." className="w-full pl-9" />
+          </div>
+
+          <Link
+            href="/jual"
+            className={`${buttonVariants({ size: "lg" })} order-2 md:order-none`}
+          >
+            <Plus className="size-4" />
+            Jual Barang
+          </Link>
+        </div>
       </nav>
-    </>
+    </header>
   );
 }
