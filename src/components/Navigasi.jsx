@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 export default function Navigasi() {
   return (
     <header className="sticky top-0 z-50 border-b bg-white/90 backdrop-blur">
-      <nav className="mx-auto flex h-[72px] w-[92%] max-w-6xl items-center justify-between gap-6">
+      <nav className="mx-auto flex h-18 w-[92%] max-w-6xl items-center justify-between gap-6">
         <Link href="/" className="text-2xl font-extrabold text-primary">
           Re<span className="text-foreground">Loka.</span>
         </Link>
