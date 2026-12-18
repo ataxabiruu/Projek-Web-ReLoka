@@ -1,0 +1,318 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Default module",
+    "description": "",
+    "version": "1.0.0"
+  },
+  "tags": [],
+  "paths": {
+    "/rest/v1/produk": {
+      "get": {
+        "summary": "Daftar Produk",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "select",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "*",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "apikey",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": [
+              "{{supabase_key}}"
+            ],
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": [
+                  {
+                    "id": 1,
+                    "nama": "Blazer Maroon Oversize",
+                    "harga": 85000,
+                    "kategori": "Outerwear",
+                    "kondisi": "Seperti baru",
+                    "ukuran": "L",
+                    "penjual": "Sindi",
+                    "wa": "6281234567890",
+                    "gambar": null
+                  },
+                  {
+                    "id": 2,
+                    "nama": "Dress Floral Krem",
+                    "harga": 65000,
+                    "kategori": "Dress",
+                    "kondisi": "Baik",
+                    "ukuran": "M",
+                    "penjual": "Destya",
+                    "wa": "6281234567890",
+                    "gambar": null
+                  },
+                  {
+                    "id": 3,
+                    "nama": "Kaos Stripe Blush",
+                    "harga": 25000,
+                    "kategori": "Atasan",
+                    "kondisi": "Baik",
+                    "ukuran": "M",
+                    "penjual": "Ando",
+                    "wa": "6281234567890",
+                    "gambar": null
+                  },
+                  {
+                    "id": 4,
+                    "nama": "Celana Kulot Hitam",
+                    "harga": 45000,
+                    "kategori": "Bawahan",
+                    "kondisi": "Seperti baru",
+                    "ukuran": "All size",
+                    "penjual": "Sindi",
+                    "wa": "6281234567890",
+                    "gambar": null
+                  },
+                  {
+                    "id": 5,
+                    "nama": "Sneakers Putih Klasik",
+                    "harga": 120000,
+                    "kategori": "Sepatu",
+                    "kondisi": "Baik",
+                    "ukuran": "40",
+                    "penjual": "Destya",
+                    "wa": "6281234567890",
+                    "gambar": null
+                  },
+                  {
+                    "id": 6,
+                    "nama": "Tote Bag Kanvas",
+                    "harga": 30000,
+                    "kategori": "Tas",
+                    "kondisi": "Seperti baru",
+                    "ukuran": "-",
+                    "penjual": "Ando",
+                    "wa": "6281234567890",
+                    "gambar": null
+                  },
+                  {
+                    "id": 7,
+                    "nama": "Jam Tangan Vintage",
+                    "harga": 95000,
+                    "kategori": "Aksesori",
+                    "kondisi": "Cukup baik",
+                    "ukuran": "-",
+                    "penjual": "Sindi",
+                    "wa": "6281234567890",
+                    "gambar": null
+                  },
+                  {
+                    "id": 8,
+                    "nama": "Kemeja Linen Putih",
+                    "harga": 40000,
+                    "kategori": "Atasan",
+                    "kondisi": "Baik",
+                    "ukuran": "L",
+                    "penjual": "Destya",
+                    "wa": "6281234567890",
+                    "gambar": null
+                  }
+                ]
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      },
+      "post": {
+        "summary": "Tambah Produk",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "apikey",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "{{supabase_key}}",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": " Bearer {{supabase_key}}",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Prefer",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": " return=representation",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "nama": "Dress Floral Krem (uji coba)",
+                "harga": 65000,
+                "kategori": "Dress",
+                "kondisi": "Seperti baru",
+                "ukuran": "M",
+                "penjual": "Sindi",
+                "wa": "628xxxxxxxxxx",
+                "deskripsi": "Dress floral warna krem, jarang dipakai, tanpa noda.",
+                "foto_url": "https://plxqddjnpubvibocvhbo.supabase.co/storage/v1/object/public/foto-produk/dress-floral-krem.jpg"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "Barang berhasil ditambahkan"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/storage/v1/object/foto-produk/dress-floral-krem.jpg": {
+      "post": {
+        "summary": "Upload Foto Produk",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "apikey",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "{{supabase_key}}",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "image/jpeg",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "Bearer {{supabase_key}}",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              },
+              "example": "file://D:\\KULIAH\\SEMESTER 5\\Pemograman Web 2\\dress-floral-krem.jpg"
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "Barang berhasil ditambahkan"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    }
+  },
+  "components": {
+    "schemas": {},
+    "responses": {},
+    "securitySchemes": {}
+  },
+  "servers": [],
+  "security": []
+}
