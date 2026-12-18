@@ -17,7 +17,7 @@ export default function Navigasi() {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-white/90 backdrop-blur">
-      <nav className="mx-auto flex h-14 w-[92%] max-w-6xl items-center justify-between gap-4 md:h-[72px]">
+      <nav className="mx-auto flex h-14 w-[92%] max-w-6xl items-center justify-between gap-4 md:h-18">
         <Link href="/" className="text-2xl font-extrabold text-primary">
           Re<span className="text-foreground">Loka.</span>
         </Link>
